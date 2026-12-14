@@ -20,9 +20,10 @@ interface CatalogEntry {
 }
 
 // github.com/kleeja/store-catalog — the same catalogue the "Store"
-// page inside the Kleeja control panel reads, so this page can never drift
-// from what an admin actually sees offered there.
-const CATALOG_URL = 'https://raw.githubusercontent.com/kleeja/store-catalog/refs/heads/main/catalog.json'
+// page inside the Kleeja 4 control panel reads, so this page can never drift
+// from what an admin actually sees offered there. `catalog.json` in the same
+// repository is the Kleeja 3 list; Kleeja 4 reads its own file.
+const CATALOG_URL = 'https://raw.githubusercontent.com/kleeja/store-catalog/refs/heads/main/kleeja-4-catalog.json'
 const CATALOG_REPO = 'https://github.com/kleeja/store-catalog'
 
 definePageMeta({
@@ -51,7 +52,7 @@ const { data, status, error, refresh } = useFetch<CatalogEntry[]>(CATALOG_URL, {
   server: false,
   lazy: true,
   default: () => [],
-  // raw.githubusercontent serves `catalog.json` as `text/plain`, which ofetch
+  // raw.githubusercontent serves the catalogue as `text/plain`, which ofetch
   // hands back unparsed. Without this the body arrives as a string and every
   // consumer below silently sees a list of characters instead of entries.
   responseType: 'json',
